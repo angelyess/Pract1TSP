@@ -97,5 +97,20 @@ fun Act1(mainVM: MainViewModel, modifier: Modifier = Modifier) {
         ) {
             Text(text = "Reiniciar / Cancelar")
         }
+        Button(onClick = { mainVM.ejecutarSecuencialN(2) }) {
+            Text("Secuencial N")
+        }
+
+        Button(onClick = { mainVM.ejecutarSecuencialN(4) }) {
+            Text("Secuencial 2N")
+        }
+
+        Button(onClick = { mainVM.ejecutarConcurrenteN(2) }) {
+            Text("Concurrente N")
+        }
+
+        Button(onClick = { mainVM.ejecutarConcurrenteN(4) }) {
+            Text("Concurrente 2N")
+        }
     }
 }

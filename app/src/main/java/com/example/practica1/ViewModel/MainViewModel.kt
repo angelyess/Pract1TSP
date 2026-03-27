@@ -8,6 +8,8 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.system.measureTimeMillis
+
 
 class MainViewModel: ViewModel() {
 
@@ -17,6 +19,7 @@ class MainViewModel: ViewModel() {
         private set
     var countTime2 by mutableStateOf(0)
         private set
+    var n by mutableStateOf(2)
 
     private var job: Job? = null
 
@@ -74,5 +77,35 @@ class MainViewModel: ViewModel() {
         countTime1 = 0
         countTime2 = 0
         resultState = "Procesos reiniciados/cancelados"
+    }
+    fun ejecutarSecuencialN(veces: Int) {
+        cancelarContadores()
+        resultState = "Secuencial x$veces"
+
+        job = viewModelScope.launch {
+            val tiempo = measureTimeMillis {
+                repeat(veces) {
+                    ejecutarContador1()
+                    ejecutarContador2()
+                }
+            }
+
+            resultState = "Secuencial x$veces terminado en ${tiempo} ms"
+        }
+    }
+    fun ejecutarConcurrenteN(veces: Int) {
+        cancelarContadores()
+        resultState = "Concurrente x$veces"
+
+        job = viewModelScope.launch {
+            val tiempo = measureTimeMillis {
+                repeat(veces) {
+                    launch { ejecutarContador1() }
+                    launch { ejecutarContador2() }
+                }
+            }
+
+            resultState = "Concurrente x$veces terminado en ${tiempo} ms"
+        }
     }
 }
